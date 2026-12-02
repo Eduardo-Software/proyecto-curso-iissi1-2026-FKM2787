@@ -34,6 +34,7 @@ Los usuarios del sistema son los clientes, que realizan reservas, y los gestores
 ## 3. Visión general del sistema
 
 ### 3.1. Requisitos generales
+
 **R.G.01. Gestión de usuarios**
 
 Como gestor,
@@ -83,14 +84,15 @@ quiero cancelar mis reservas cuando todavía esté dentro del plazo permitido
 para comunicar que no voy a utilizar la sala.
 
 ### 3.2. Usuarios del sistema
-- Cliente: realiza reservas y puede incluir instrumentos en ellas.
 
-- Gestor: administra la información de salas e instrumentos y supervisa las reservas.
+* Cliente: realiza reservas y puede incluir instrumentos en ellas.
+* Gestor: administra la información de salas e instrumentos y supervisa las reservas.
 
 ## 4. Catálogo de requisitos
 
 ### 4.1. Requisitos funcionales
-**R.F.01.01. Creación de usuario** 
+
+**R.F.01.01. Creación de usuario**
 
 Como usuario,
 
@@ -100,10 +102,10 @@ para acceder al sistema.
 
 **Prueba de aceptación**
 
-- La cuenta guarda email y contraseña.
-- El usuario se registra como Cliente o Gestor.
+* La cuenta guarda email, contraseña y teléfono.
+* El usuario se registra como Cliente o Gestor.
 
-**R.F.01.02. Listado de usuarios** 
+**R.F.01.02. Listado de usuarios**
 
 Como gestor,
 
@@ -113,9 +115,9 @@ para organizar las cuentas del sistema.
 
 **Prueba de aceptación**
 
-- El listado muestra los usuarios y su tipo: Cliente o Gestor.
+* El listado muestra los usuarios y su tipo: Cliente o Gestor.
 
-**R.F.01.03. Edición de usuario**  
+**R.F.01.03. Edición de usuario**
 
 Como usuario,
 
@@ -125,10 +127,10 @@ para mantenerlos actualizados.
 
 **Prueba de aceptación**
 
-- Se pueden modificar los datos disponibles de la cuenta.
-- Los cambios aparecen en el listado.
+* Se pueden modificar los datos disponibles de la cuenta.
+* Los cambios aparecen en el listado.
 
-**R.F.01.04. Borrado de usuario** 
+**R.F.01.04. Borrado de usuario**
 
 Como gestor,
 
@@ -138,8 +140,8 @@ para mantener actualizado el registro de usuarios.
 
 **Prueba de aceptación**
 
-- Se puede borrar una cuenta que no esté asociada a reservas.
-- No se puede borrar una cuenta que tenga reservas asociadas.
+* Se puede borrar una cuenta que no esté asociada a reservas ni salas.
+* No se puede borrar una cuenta que tenga reservas o salas asociadas.
 
 **R.F.02.01. Creación de sala**
 
@@ -151,9 +153,9 @@ para incluirlas en el sistema.
 
 **Prueba de aceptación**
 
-- La sala guarda nombre, capacidad y precio por hora.
+* La sala guarda nombre, capacidad y precio por hora.
 
-**R.F.02.02. Listado de salas**  
+**R.F.02.02. Listado de salas**
 
 Como gestor,
 
@@ -163,9 +165,9 @@ para organizar las reservas.
 
 **Prueba de aceptación**
 
-- El listado muestra nombre, capacidad y precio por hora de cada sala.
+* El listado muestra nombre, capacidad y precio por hora de cada sala.
 
-**R.F.02.03. Edición de sala**  
+**R.F.02.03. Edición de sala**
 
 Como gestor,
 
@@ -175,10 +177,10 @@ para mantenerlos actualizados.
 
 **Prueba de aceptación**
 
-- Se pueden modificar el nombre, la capacidad y el precio por hora.
-- Los cambios aparecen en el listado.
+* Se pueden modificar el nombre, la capacidad y el precio por hora.
+* Los cambios aparecen en el listado.
 
-**R.F.02.04. Borrado de sala** 
+**R.F.02.04. Borrado de sala**
 
 Como gestor,
 
@@ -188,10 +190,10 @@ para mantener actualizado el catálogo de salas.
 
 **Prueba de aceptación**
 
-- Se puede borrar una sala que no esté asociada a reservas.
-- No se puede borrar una sala que tenga reservas asociadas.
+* Se puede borrar una sala que no esté asociada a reservas.
+* No se puede borrar una sala que tenga reservas asociadas.
 
-**R.F.03.01. Creación de reserva**  
+**R.F.03.01. Creación de reserva**
 
 Como cliente,
 
@@ -201,13 +203,13 @@ para utilizar una sala durante un periodo determinado.
 
 **Prueba de aceptación**
 
-- La reserva guarda el cliente, la sala, la fecha y hora de inicio, la fecha y hora de fin y el número de personas.
-- El número de personas no supera la capacidad de la sala. Se aplica **R.N.02**.
-- La sala no tiene otra reserva cuyo horario se solape. Se aplica **R.N.01**.
-- El PrecioSala se calcula como la duración de la reserva en horas multiplicada por el precio por hora de la sala: PrecioSala = Duración × Sala.PrecioHora.
-- El precio total se calcula como PrecioSala + Precio.LineaAlquiler.
+* La reserva guarda el cliente, la sala, la fecha y hora de inicio, la fecha y hora de fin y el número de personas.
+* El número de personas no supera la capacidad de la sala. Se aplica R.N.02.
+* La sala no tiene otra reserva cuyo horario se solape. Se aplica R.N.01.
+* El PrecioSala se calcula como la duración de la reserva en horas multiplicada por el precio por hora de la sala: PrecioSala = Duración × Sala.PrecioHora.
+* El precio total (/precioTotal) se calcula como PrecioSala + SUM(precioLineaAlquiler).
 
-**R.F.03.02. Listado de reservas**  
+**R.F.03.02. Listado de reservas**
 
 Como cliente,
 
@@ -217,8 +219,8 @@ para organizar el uso del estudio.
 
 **Prueba de aceptación**
 
-- El listado muestra las reservas asociadas al cliente.
-- Cada reserva muestra sala, periodo, número de personas y estado.
+* El listado muestra las reservas asociadas al cliente.
+* Cada reserva muestra sala, periodo, número de personas, estado y precio total.
 
 **R.F.03.03. Edición de reserva**
 
@@ -230,10 +232,10 @@ para corregirlos o actualizarlos.
 
 **Prueba de aceptación**
 
-- Se pueden modificar los datos de la reserva.
-- Tras la edición se siguen cumpliendo **R.N.01** y **R.N.02**.
+* Se pueden modificar los datos de la reserva siempre que no esté cancelada (R.N.03).
+* Tras la edición se siguen cumpliendo R.N.01 y R.N.02.
 
-**R.F.03.04. Borrado de reserva**  
+**R.F.03.04. Borrado de reserva**
 
 Como cliente,
 
@@ -243,15 +245,12 @@ para eliminarla de mis reservas.
 
 **Prueba de aceptación**
 
--La reserva se puede borrar si faltan al menos 24 horas para su inicio. Se aplica R.N.05.
+* La reserva se puede borrar si faltan al menos 24 horas para su inicio. Se aplica R.N.04.
+* No se puede borrar una reserva durante las últimas 24 horas antes de su inicio. Se aplica R.N.04.
+* Al borrar la reserva, también se borran las líneas de alquiler y el pago asociados.
+* Si la reserva está en estado Cancelado, debe tener registrada su fecha y hora de cancelación. Si no está cancelada, ese dato debe quedar vacío.
 
-- No se puede borrar una reserva durante las últimas 24 horas antes de su inicio.
-
-- Al borrar la reserva, también se borran las líneas de alquiler y el pago asociados.
-
-- Si la reserva está en estado Cancelado, debe tener registrada su fecha y hora de cancelación. Si no está cancelada, ese dato debe quedar vacío.
-  
-**R.F.04.01. Creación de instrumento**  
+**R.F.04.01. Creación de instrumento**
 
 Como gestor,
 
@@ -261,9 +260,9 @@ para añadirlos al catálogo.
 
 **Prueba de aceptación**
 
-- El instrumento guarda nombre, categoría, stock total y valor de fianza.
+* El instrumento guarda nombre, categoría y precio de alquiler (precioInstrumento).
 
-**R.F.04.02. Listado de instrumentos**  
+**R.F.04.02. Listado de instrumentos**
 
 Como gestor,
 
@@ -273,22 +272,22 @@ para organizar el catálogo.
 
 **Prueba de aceptación**
 
-- El listado muestra nombre, categoría, stock total y valor de fianza.
+* El listado muestra nombre, categoría y precio de alquiler (precioInstrumento).
 
-**R.F.04.03. Edición de instrumento**  
+**R.F.04.03. Edición de instrumento**
 
 Como gestor,
 
-quiero editar los datos de un instrumento 
+quiero editar los datos de un instrumento
 
 para mantenerlos actualizados.
 
 **Prueba de aceptación**
 
-- Se pueden modificar nombre, categoría, stock total y valor de fianza.
-- Los cambios aparecen en el listado.
+* Se pueden modificar nombre, categoría y precio de alquiler (precioInstrumento).
+* Los cambios aparecen en el listado.
 
-**R.F.04.04. Borrado de instrumento**  
+**R.F.04.04. Borrado de instrumento**
 
 Como gestor,
 
@@ -298,10 +297,10 @@ para mantener actualizado el catálogo de instrumentos.
 
 **Prueba de aceptación**
 
-- Se puede borrar un instrumento que no esté asociado a líneas de alquiler.
-- No se puede borrar un instrumento que aparezca en líneas de alquiler
+* Se puede borrar un instrumento que no esté asociado a líneas de alquiler.
+* No se puede borrar un instrumento que aparezca en líneas de alquiler.
 
-**R.F.05.01. Listado de pagos**  
+**R.F.05.01. Listado de pagos**
 
 Como gestor,
 
@@ -311,9 +310,9 @@ para llevar el control de los importes abonados.
 
 **Prueba de aceptación**
 
-- El listado muestra el monto, la fecha y la reserva asociada a cada pago.
+* El listado muestra la fecha, la reserva asociada y el importe abonado correspondiente a Reserva./precioTotal.
 
-**R.F.05.02.Realización de pago**  
+**R.F.05.02. Realización de pago**
 
 Como gestor,
 
@@ -323,10 +322,9 @@ para dejar constancia del abono de una reserva.
 
 **Prueba de aceptación**
 
-- El pago guarda monto y fecha.
-- El pago queda asociado a una reserva.
+* El pago guarda fecha y queda asociado a una única reserva cuyo importe es Reserva./precioTotal.
 
-**R.F.05.03. Edición de pago**  
+**R.F.05.03. Edición de pago**
 
 Como gestor,
 
@@ -336,10 +334,10 @@ para corregir sus datos.
 
 **Prueba de aceptación**
 
-- Se pueden modificar el monto y la fecha.
-- Los cambios aparecen en el listado.
+* Se pueden modificar la fecha del pago.
+* Los cambios aparecen en el listado.
 
-**R.F.05.04. Borrado de pago** 
+**R.F.05.04. Borrado de pago**
 
 Como gestor,
 
@@ -349,10 +347,10 @@ para corregir la información de los pagos.
 
 **Prueba de aceptación**
 
-- El pago deja de aparecer en el listado.
-- La reserva asociada se mantiene.
+* El pago deja de aparecer en el listado.
+* La reserva asociada se mantiene.
 
-**R.F.06.01. Listado de cancelaciones**  
+**R.F.06.01. Listado de cancelaciones**
 
 Como gestor,
 
@@ -362,9 +360,9 @@ para organizar su seguimiento.
 
 **Prueba de aceptación**
 
-- El listado incluye las reservas con estado `Cancelado` y su fecha y hora de cancelación.
+* El listado incluye las reservas con estado Cancelado y su fecha y hora de cancelación.
 
-**R.F.06.02.Realización de cancelación**  
+**R.F.06.02. Realización de cancelación**
 
 Como cliente,
 
@@ -374,13 +372,11 @@ para comunicar que no voy a utilizar la sala.
 
 **Prueba de aceptación**
 
-- La cancelación se acepta si faltan al menos 24 horas para el inicio de la reserva. Se aplica R.N.05.
+* La cancelación se acepta si faltan al menos 24 horas para el inicio de la reserva. Se aplica R.N.04.
+* Si faltan menos de 24 horas, el sistema rechaza la cancelación y la reserva mantiene su estado. Se aplica R.N.04.
+* Cuando se acepta la cancelación, la reserva pasa al estado Cancelado y se registra la fecha y hora de cancelación. Se aplica R.N.03.
 
-- Si faltan menos de 24 horas, el sistema rechaza la cancelación y la reserva mantiene su estado. Se aplica R.N.05.
-
-- Cuando se acepta la cancelación, la reserva pasa al estado Cancelado y se registra la fecha y hora de cancelación. Se aplica R.N.03.
-
-**R.F.06.03. Edición de cancelación**  
+**R.F.06.03. Edición de cancelación**
 
 Como gestor,
 
@@ -390,14 +386,11 @@ para mantener correcta la información de la reserva cancelada.
 
 **Prueba de aceptación**
 
-- Se puede corregir la fecha y hora de cancelación si la corrección respeta el plazo de 24 horas antes del inicio. Se aplica R.N.05.
+* Se puede corregir la fecha y hora de cancelación si la corrección respeta el plazo de 24 horas antes del inicio. Se aplica R.N.04.
+* Si la fecha y hora corregidas dejan menos de 24 horas antes del inicio, el sistema rechaza el cambio. Se aplica R.N.04.
+* La reserva conserva el estado Cancelado y no vuelve a Pendiente ni a Confirmado. Se aplica R.N.03.
 
-- Si la fecha y hora corregidas dejan menos de 24 horas antes del inicio, el sistema rechaza el cambio. Se aplica R.N.05.
-
-- La reserva conserva el estado Cancelado y no vuelve a Pendiente ni a Confirmado. Se aplica R.N.04.
-
-
-**R.F.06.04.Realización de cancelación por el Gestor**  
+**R.F.06.04. Realización de cancelación por el Gestor**
 
 Como gestor,
 
@@ -407,11 +400,9 @@ para mantener actualizada la reserva.
 
 **Prueba de aceptación**
 
--La cancelación se registra si faltan al menos 24 horas para el inicio de la reserva. Se aplica R.N.05.
-
-- Si faltan menos de 24 horas, el sistema rechaza la cancelación y la reserva mantiene su estado. Se aplica R.N.05.
-
-- Cuando se acepta la cancelación, la reserva pasa al estado Cancelado y se registra la fecha y hora de cancelación. Se aplica R.N.03.
+* La cancelación se registra si faltan al menos 24 horas para el inicio de la reserva. Se aplica R.N.04.
+* Si faltan menos de 24 horas, el sistema rechaza la cancelación y la reserva mantiene su estado. Se aplica R.N.04.
+* Cuando se acepta la cancelación, la reserva pasa al estado Cancelado y se registra la fecha y hora de cancelación. Se aplica R.N.03.
 
 #### 4.1.1. Requisitos de información
 
@@ -419,21 +410,18 @@ para mantener actualizada la reserva.
 
 Como administrador del sistema,
 
-quiero almacenar los atributos Email y Contraseña sobre Usuario, y Nombre y Teléfono para Cliente y Gestor,
+quiero almacenar los atributos Email, Contraseña y Teléfono sobre Usuario, y Nombre para Cliente,
 
 para mantener la información de las cuentas y sus asociaciones.
 
-- Un Usuario es Cliente o Gestor. Cada usuario debe pertenecer a uno de esos tipos, pero no a los dos.
-
-- Un Gestor gestiona una o varias salas. Cada sala está gestionada por un Gestor.
-
-- Un Cliente realiza reservas. Cada reserva la realiza un solo Cliente y un Cliente puede realizar varias reservas.
+* Un Usuario es Cliente o Gestor. Cada usuario debe pertenecer a uno de esos tipos, pero no a los dos.
+* Un Gestor gestiona una o varias salas. Cada sala está gestionada por un Gestor.
+* Un Cliente realiza reservas. Cada reserva la realiza un solo Cliente y un Cliente puede realizar varias reservas.
 
 **Prueba de aceptación**
 
-- El sistema muestra el email y el tipo de cada usuario.
-
-- Para Cliente y Gestor muestra el nombre y el teléfono.
+* El sistema muestra el email, el teléfono y el tipo de cada usuario.
+* Para Cliente muestra además el nombre.
 
 **R.I.02. Información de salas**
 
@@ -443,83 +431,77 @@ quiero almacenar los atributos Nombre, Capacidad y PrecioHora sobre Sala,
 
 para mantener la información necesaria para asignar salas a las reservas.
 
-- Cada Sala está asociada a un Gestor que la gestiona. Un Gestor puede gestionar varias salas.
-
-- Cada Reserva tiene asignada una Sala. Una Sala puede estar asociada a varias reservas realizadas en distintos horarios, siempre que no se solapen.
+* Cada Sala está asociada a un Gestor que la gestiona. Un Gestor puede gestionar varias salas.
+* Cada Reserva tiene asignada una Sala. Una Sala puede estar asociada a varias reservas realizadas en distintos horarios, siempre que no se solapen.
 
 **Prueba de aceptación**
 
-- El sistema muestra un listado de salas con el nombre, la capacidad, el precio por hora y el Gestor responsable.
+* El sistema muestra un listado de salas con el nombre, la capacidad, el precio por hora y el Gestor responsable.
 
 **R.I.03. Información de reservas**
 
 Como administrador del sistema,
 
-quiero almacenar los atributos FechaInicio, FechaFin, NúmeroPersonas, EstadoReserva, PrecioSala, PrecioTotal y FechaHoraCancelación sobre Reserva,
+quiero almacenar los atributos FechaInicio, FechaFin, NúmeroPersonas, /estado (EstadoReserva), PrecioSala, /precioTotal, FechaHoraCancelación [0..1] y FechaConfirmación [0..1] sobre Reserva,
 
 para disponer de la información necesaria para organizar y controlar las reservas.
 
-- Cada Reserva la realiza un solo Cliente. Un Cliente puede realizar varias reservas.
-
-- Cada Reserva tiene asignada una sola Sala. Una Sala puede tener varias reservas en distintos horarios, siempre que no se solapen.
-
-- Cada Reserva tiene asociado un Pago, y cada Pago corresponde a una sola Reserva.
-
-- Una Reserva puede incluir varias líneas de alquiler. Cada LíneaAlquiler corresponde a una sola Reserva.
+* Cada Reserva la realiza un solo Cliente. Un Cliente puede realizar varias reservas.
+* Cada Reserva tiene asignada una sola Sala. Una Sala puede tener varias reservas en distintos horarios, siempre que no se solapen.
+* Cada Reserva puede tener asociado un Pago (0..1), y cada Pago corresponde a una sola Reserva (1).
+* Una Reserva puede incluir varias líneas de alquiler. Cada LíneaAlquiler corresponde a una sola Reserva.
 
 **Prueba de aceptación**
 
-- El sistema muestra las reservas con el Cliente, la Sala, el periodo, el número de personas, el estado y los importes.
+* El sistema muestra las reservas con el Cliente, la Sala, el periodo, el número de personas, el estado y los importes.
+* El sistema muestra la fecha y hora de cancelación cuando la reserva está cancelada y la fecha de confirmación cuando está confirmada.
+* EstadoReserva utiliza los valores Pendiente, Confirmado y Cancelado.
 
-- El sistema muestra la fecha y hora de cancelación cuando la reserva está cancelada.
-
-- EstadoReserva utiliza los valores Pendiente, Confirmado, Cancelado y Financiado.
-  
 **R.I.04. Información de instrumentos**
 
 Como administrador del sistema,
 
-quiero almacenar los atributos Nombre, Categoría, StockTotal y ValorFianza sobre Instrumento,
+quiero almacenar los atributos Nombre, Categoría y PrecioInstrumento sobre Instrumento,
 
 para mantener la información de los instrumentos que pueden incluirse en las reservas.
 
-- Un Instrumento puede aparecer en varias líneas de alquiler. Cada LíneaAlquiler corresponde a un solo Instrumento.
+* Un Instrumento puede aparecer en varias líneas de alquiler. Cada LíneaAlquiler corresponde a un solo Instrumento.
 
 **Prueba de aceptación**
 
-- El sistema muestra un listado de instrumentos con el nombre, la categoría, el stock total y el valor de la fianza.
+* El sistema muestra un listado de instrumentos con el nombre, la categoría y el precio de alquiler.
 
 **R.I.05. Información de líneas de alquiler**
 
 Como administrador del sistema,
 
-quiero almacenar el atributo Cantidad sobre LíneaAlquiler,
+quiero almacenar los atributos Cantidad y PrecioLineaAlquiler sobre LíneaAlquiler,
 
-para conocer cuántas unidades de cada instrumento incluye una reserva.
+para conocer cuántas unidades de cada instrumento incluye una reserva y su importe.
 
-- Cada LíneaAlquiler corresponde a una sola Reserva. Una Reserva puede tener varias líneas de alquiler.
-
-- Cada LíneaAlquiler corresponde a un solo Instrumento. Un Instrumento puede aparecer en varias líneas de alquiler.
+* Cada LíneaAlquiler corresponde a una sola Reserva. Una Reserva puede tener varias líneas de alquiler.
+* Cada LíneaAlquiler corresponde a un solo Instrumento. Un Instrumento puede aparecer en varias líneas de alquiler.
 
 **Prueba de aceptación**
 
-- El sistema muestra, para cada reserva, los instrumentos incluidos y la cantidad de cada uno.
+* El sistema muestra, para cada reserva, los instrumentos incluidos, la cantidad de cada uno y su importe.
 
 **R.I.06. Información de pagos**
 
 Como administrador del sistema,
 
-quiero almacenar los atributos Monto, Fecha y Fianza sobre Pago,
+quiero almacenar el atributo Fecha sobre Pago, cuyo importe equivale a Reserva./precioTotal,
 
 para mantener la información económica asociada a las reservas.
 
-- Cada Pago está asociado a una sola Reserva, y cada Reserva tiene asociado un Pago.
+* Cada Pago está asociado a una sola Reserva (1), y cada Reserva genera cero o un Pago (0..1).
 
 **Prueba de aceptación**
 
-- El sistema muestra un listado de pagos con el monto, la fecha, la reserva asociada y la fianza calculada.
-  
+* El sistema muestra un listado de pagos con la fecha, la reserva asociada y el importe abonado (Reserva./precioTotal).
+
 #### 4.1.2. Reglas de negocio
+
 **R.N.01. Sin solapamiento de salas**
 
 Una misma sala no puede estar asignada a dos reservas cuyos periodos de uso se solapen.
@@ -554,7 +536,7 @@ Como gestor,
 
 quiero que los formularios de salas tengan campos y mensajes claros,
 
-para poder mantener la información de las salas fácilmente y reducir errores al introducir datos
+para poder mantener la información de las salas fácilmente y reducir errores al introducir datos.
 
 **R.N.F.03.1. Rendimiento de las reservas**
 
@@ -576,7 +558,7 @@ para evitar que se pierdan o sobrescriban datos.
 
 Como cliente,
 
-quiero que la información de mis pagos y fianzas se transmita de forma segura y solo puedan verla los usuarios autorizados,
+quiero que la información de mis pagos se transmita de forma segura y solo puedan verla los usuarios autorizados,
 
 para proteger mis datos económicos.
 
@@ -587,7 +569,6 @@ Como gestor,
 quiero que el sistema registre de forma fiable la fecha y la hora de cada cancelación,
 
 para comprobar si se cumple el plazo mínimo de 24 horas antes de aceptar o rechazarla.
-
 -- fin entregable 1 --
 
 ## 5. Modelo conceptual
