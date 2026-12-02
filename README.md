@@ -655,25 +655,36 @@ Para pasarla al modelo relacional se ha elegido **crear una tabla para la superc
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+A continuación se muestra la matriz de trazabilidad entre los elementos del Modelo Conceptual (entidades, asociaciones y reglas de negocio) y los elementos implementados en SQL (tablas, triggers, funciones y *constraints* declarativas definidas en el `CREATE TABLE`):
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
+| SQL \ MC | Usuario | Gestor | Cliente | Sala | Reserva | Pago | Instrumento | LineaAlquiler | RN-01 | RN-02 | RN-03 | RN-04 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Tabla `Usuarios`** | X | | | | | | | | | | | |
+| **Tabla `Gestores`** | X | X | | | | | | | | | | |
+| **Tabla `Clientes`** | X | | X | | | | | | | | | |
+| **Tabla `Salas`** | | X | | X | | | | | | | | |
+| **Tabla `Reservas`** | | | X | X | X | | | | | | | |
+| **Tabla `Pagos`** | | | | | X | X | | | | | | |
+| **Tabla `Instrumentos`** | | | | | | | X | | | | | |
+| **Tabla `LineasAlquiler`** | | | | | X | | X | X | | | | |
+| **Trigger `rn01_sin_solapamiento`** | | | | X | X | | | | X | | | |
+| **Trigger `rn02_limite_capacidad`** | | | | X | X | | | | | X | | |
+| **Trigger `rn03_rn04_actualizar_reserva`** | | | | | X | | | | | | X | X |
+| **Trigger `rn04_borrar_reserva`** | | | | | X | | | | | | | X |
+| **Función `estado_reserva`** | | | | | X | | | | | | | |
+| **Función `precio_total_reserva`** | | | | | X | | | X | | | | |
+| **UNIQUE `Usuarios(email)`** | X | | | | | | | | | | | |
+| **UNIQUE `Pagos(reservaId)`** | | | | | X | X | | | | | | |
+| **UNIQUE `LineasAlquiler(reservaId, instrumentoId)`** | | | | | X | | X | X | | | | |
+| **CHECK `Salas(capacidad > 0)`** | | | | X | | | | | | | | |
+| **CHECK `Salas(precioHora >= 0)`** | | | | X | | | | | | | | |
+| **CHECK `Reservas(n_Persona > 0)`** | | | | | X | | | | | | | |
+| **CHECK `Reservas(precioSala >= 0)`** | | | | | X | | | | | | | |
+| **CHECK `Reservas(fechaFin > fechaInicio)`** | | | | | X | | | | | | | |
+| **CHECK `Reservas(estado excluyente)`** | | | | | X | | | | | | | |
+| **CHECK `Instrumentos(precioInstrumento >= 0)`** | | | | | | | X | | | | | |
+| **CHECK `LineasAlquiler(cantidad > 0)`** | | | | | | | | X | | | | |
+| **CHECK `LineasAlquiler(precioLineaAlquiler >= 0)`** | | | | | | | | X | | | | |
 -- fin entregable 3 --
 
 ## Referencias
