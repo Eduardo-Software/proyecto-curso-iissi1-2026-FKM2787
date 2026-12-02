@@ -688,12 +688,7 @@ A continuación se muestra la matriz de trazabilidad entre los elementos del Mod
 
 ### Scripts SQL del proyecto
 
-Los scripts ejecutables en MariaDB / MySQL (HeidiSQL) se encuentran en la raíz del repositorio en orden de ejecución:
-
-1. [`1.creacionTablas.sql`](./1.creacionTablas.sql): Creación de tablas y restricciones declarativas (`PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE` y `CHECK`).
-2. [`2.triggersFunciones.sql`](./2.triggersFunciones.sql): Funciones para atributos derivados (`/estado`, `/precioTotal`) y *triggers* para las reglas de negocio (`R.N.01` – `R.N.04`).
-3. [`3.pobladoDatos.sql`](./3.pobladoDatos.sql): Inserción de datos correspondientes al escenario de prueba (Sección 5.2) y consulta de verificación.
-
+Los scripts ejecutables en MariaDB / MySQL (HeidiSQL) se encuentran en la raíz del repositorio.
 -- fin entregable 3 --
 
 ## Referencias
