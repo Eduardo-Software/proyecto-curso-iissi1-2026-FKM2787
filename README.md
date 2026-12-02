@@ -610,7 +610,7 @@ para comprobar si se cumple el plazo mínimo de 24 horas antes de aceptar o rech
 ## 5. Modelo conceptual
 
 ### 5.1. Diagramas de clases UML
-<img width="1342" height="1718" alt="IMG_0184" src="https://github.com/user-attachments/assets/34e3a027-88c8-4f32-b0ec-4dee793d0379" />
+![Diagrama de Clases Conceptual](https://www.plantuml.com/plantuml/svg/VLFDRjim3BxhAOXSrcPDrf-UWXrQ5Fifi0L5ifw6OM1jnj4gKvaa5skxFTIUOIysohPgfGjs42oQ7p-I7yKp7z25fZRAtshUeCCQ2eFUduVWz4qJwBAmlDGF18SPn6YcSByXi2wihLB4JGrlXAkq2_BaxX0U5S0LSQc90ydzml9AkreGqK0koCJxBwNQV73j6tJQjd5KepRobTJ1eQS_lr6iG8PMbhEOT-I3TRrnOTfKBG7R-iRH05oYmTmXrBZ1GfTOodtZgD3slNKuHEHjhAXOuoLh0INhhUR8zlMAdBUCSdz5RVkpRHcYewF_P0EQfsIneCGL4_U2Y8VXy-5qUlGbUPDkcMkeyWehEvGu_Bza7rnJ4mVxlEr0bNKQdoh9e4Fy1ys4v-Pxemsvbg503bjoRK5YP1hWwv-JIPfC_YyDIB4D19RZ8xg56JmMjjuO2dW0fVRV6WueR1q1Z8v68A6ZyQYRuQnbrb7odYw7fA7Dv8P6Fw2AGRiHImBqkXAYz2_1eiQZJjgOZibbc76YoZKM7BPAeDhhaGUvVn-cKzWMJBs0kGteeIJ0RjLiD9o-mzBwJYH3gm1s1SDZ6e_JEnkFnPmCcpG3hu5-Q1zevxEAwBI42SxsVn5ml-LDiObisEvdNAovQXXZPmPz5-oLW24sfRhMdAxM__IMhqfiCDyMU0dBwuzxEnxV_i2TgxgWodItELLMWhh4eyLy8kCLps9-fEJ4sQGY1iXn3pbMSY94QiZz9xt_HCdPJN7QGqwLd1no9lKsjVaB)
 
 
 ### 5.2. Escenarios de prueba
