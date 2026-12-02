@@ -535,23 +535,6 @@ Una reserva cuyo estado sea Cancelado no puede volver a los estados Pendiente ni
 **R.N.04. Penalización por cancelación**
 
 Una reserva solo puede cancelarse si faltan al menos 24 horas para su inicio. Si faltan menos de 24 horas, el sistema rechaza la cancelación y la reserva no cambia de estado. El borrado de una reserva tampoco se permite durante ese plazo.
-  
-#### 4.1.2. Reglas de negocio
-**R.N.01. Sin solapamiento de salas**
-
-Una misma sala no puede estar asignada a dos reservas cuyos periodos de uso se solapen.
-
-**R.N.02. Límite de capacidad de la sala**
-
-El número de personas de una reserva no puede superar la capacidad de la sala asignada.
-
-**R.N.03. Reserva cancelada no reactivable**
-
-Una reserva cuyo estado sea Cancelado no puede volver a los estados Pendiente ni Confirmado.
-
-**R.N.04. Penalización por cancelación**
-
-Una reserva solo puede cancelarse si faltan al menos 24 horas para su inicio. Si faltan menos de 24 horas, el sistema rechaza la cancelación y la reserva no cambia de estado. El borrado de una reserva tampoco se permite durante ese plazo.
 
 ### 4.2. Mapa de historias de usuario (opcional)
 
