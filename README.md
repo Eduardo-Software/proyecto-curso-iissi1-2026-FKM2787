@@ -685,6 +685,7 @@ A continuación se muestra la matriz de trazabilidad entre los elementos del Mod
 | **CHECK `Instrumentos(precioInstrumento >= 0)`** | | | | | | | X | | | | | |
 | **CHECK `LineasAlquiler(cantidad > 0)`** | | | | | | | | X | | | | |
 | **CHECK `LineasAlquiler(precioLineaAlquiler >= 0)`** | | | | | | | | X | | | | |
+
 -- fin entregable 3 --
 
 ## Referencias
