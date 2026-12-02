@@ -689,6 +689,7 @@ A continuación se muestra la matriz de trazabilidad entre los elementos del Mod
 ### Scripts SQL del proyecto
 
 Los scripts ejecutables en MariaDB / MySQL (HeidiSQL) se encuentran en la raíz del repositorio.
+
 -- fin entregable 3 --
 
 ## Referencias
