@@ -628,10 +628,29 @@ https://www.plantuml.com/plantuml/svg/ZLJDRjH03BxdAKQv01AxJ0BRdqf8MrMqL2fInNAlt8
 ## 7. Modelo relacional en 3FN
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+El modelo conceptual anterior se ha transformado en el siguiente modelo relacional normalizado en Tercera Forma Normal (3FN):
+
+* **Usuarios**(!id, email, contraseña, telefono)
+* **Gestores**(!@usuarioId)
+* **Clientes**(!@usuarioId, nombre)
+* **Salas**(!id, nombre, capacidad, precioHora, @gestorId)
+* **Reservas**(!id, fechaInicio, fechaFin, n_Persona, precioSala, fechaHoraCancelacion, fechaConfirmacion, @clienteId, @salaId)
+* **Pagos**(!id, fecha, #(@reservaId))
+* **Instrumentos**(!id, nombre, categoria, precioInstrumento)
+* **LineasAlquiler**(!id, cantidad, precioLineaAlquiler, #(@reservaId, @instrumentoId))
+
+> **Nota sobre notación y atributos derivados:**
+> * `!` indica Clave Primaria (PK), `@` indica Clave Ajena (FK) y `#(...)` indica Clave Alternativa / restricción `UNIQUE` (AK).
+> * Los atributos derivados `/estado` y `/precioTotal` de `Reserva` no se almacenan como columnas físicas para evitar redundancia y mantener la 3FN; se calculan dinámicamente mediante funciones SQL a partir de `fechaHoraCancelacion`, `fechaConfirmacion`, `precioSala` y la suma de `precioLineaAlquiler` de sus líneas asociadas.
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
+En el modelo conceptual existe una jerarquía `{completa, disjunta}` donde `Usuario` es la superclase y `Gestor` y `Cliente` son sus subclases.
 
-- si se identificaron jerarquías en el MC.
+Para pasarla al modelo relacional se ha elegido **crear una tabla para la superclase (`Usuarios`) y una tabla para cada subclase (`Gestores` y `Clientes`)** por tres razones:
+
+1. **Evitar errores en las relaciones:** `Gestor` solo se relaciona con `Salas` y `Cliente` solo con `Reservas`. Al tener tablas separadas, `Salas` apunta únicamente a `Gestores` y `Reservas` únicamente a `Clientes`, impidiendo que un cliente gestione una sala o un gestor realice una reserva.
+2. **No dejar campos vacíos (`NULL`):** Como solo `Cliente` tiene el atributo `nombre`, si hubiéramos juntado todo en una única tabla `Usuarios`, ese campo quedaría siempre `NULL` en los gestores.
+3. **No duplicar datos comunes:** Al mantener `Usuarios` con `email`, `contraseña` y `telefono`, ambas subclases heredan esos datos mediante su clave primaria/ajena (`!@usuarioId`) sin repetir columnas.
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
