@@ -614,10 +614,8 @@ para comprobar si se cumple el plazo mínimo de 24 horas antes de aceptar o rech
 
 
 ### 5.2. Escenarios de prueba
-
-<img width="1307" height="1753" alt="IMG_0185" src="https://github.com/user-attachments/assets/a5a05960-082b-4f4c-b3c2-0b1f479a680f" />
-
-## 6. Matrices de trazabilidad
+![Diagrama de Clases Conceptual](
+https://www.plantuml.com/plantuml/svg/ZLJDRjH03BxdAKQv01AxJ0BRdqf8MrMqL2fInNAlt8cxQvZCR3qJK8ju88weDwxxOiIpIPjiBvnY-_jiV_RCP1uYS6ngcuLlvDR0K2j__HLDF8wHwRg9U6wyMz0zAZtWM78OxzQeFCULpx9jZigN6ABdGXsfisJb2a9dgf-PKbW3MVLUvL3LvEOjq5JafyRNUOksdI93mCqV4CuAmkfg3I7yy5nT5SA8QF76Eo_mdjP5KPHbcMU_dXGOI-WYYeIJhIaQUdiimaB3C5-A-ryIocSI3WyF3Wxsz_S5SBw-PfJmXTHLPvk76kz7uW9O46KBi22oaY6Q1iafT6msVqCaqrf95Qp1K0LLIzXh_JMZ8V_HiuWizLJhOHV6WFmzDVgSpDIhjrEx6pGhE7TaACrHwd9lKfIJGgj27scTzvHJShjusU7kwX8vU2SIthN-6mmHAYbtujqDSTqw4jvg_U8ZoCvdCn7RJo2pIhfCqBUKgKx06RJGCgIzQwpjqRwsG4Db-gtIXqV5RBJkDIozRE6o_QOLYF4q__FyKe_ooON8JOqkfZBdJwvK6_exPtYAha9MYyWGlO4GaRV7677fcLBdiuOYC8FwO3U_JMGoa3ykPb2wvHQpdHEMvmV7zhOXYopIBeO14JUE97a6NEpkKF7OQ4mRj7gXFb6eGLKKqe_0qER1gJk5peB1e6uRL6XR69OCmaDbB0GCMVVS9vDqkxjV0Na7MVS81UelernHi7GFcP37o08L15gsYLrCu7I4KjCX3u71QGWEQIJ8NdQCrqFybPfEnmlAvkYgfhR_0000)
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
